@@ -1,0 +1,26 @@
+name: Validate site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Verify required site files
+        run: |
+          for file in index.html styles.css app.js README.md LICENSE; do
+            if [ ! -s "$file" ]; then
+              echo "Missing or empty file: $file"
+              exit 1
+            fi
+          done
+          grep -q 'styles.css' index.html
+          grep -q 'app.js' index.html
+          echo "All required site files are present and linked correctly."
