@@ -2,25 +2,29 @@ package com.nourish.dietplanner;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.MimeTypeMap;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
-import androidx.webkit.WebViewAssetLoader;
-import androidx.webkit.WebViewClientCompat;
+import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * Hosts the bundled Nourish web app inside a WebView.
  *
- * Assets are served through WebViewAssetLoader on a secure https origin so
- * localStorage (used for checkmarks and weight entries) persists reliably.
+ * The files in src/main/assets are served on a fixed https origin by
+ * intercepting requests, so localStorage (checkmarks, weight entries,
+ * settings) persists reliably without needing any external dependency.
  */
 public class MainActivity extends Activity {
 
-    private static final String APP_URL =
-            "https://appassets.androidplatform.net/assets/index.html";
+    private static final String APP_HOST = "appassets.androidplatform.net";
+    private static final String APP_URL = "https://" + APP_HOST + "/assets/index.html";
 
     private WebView webView;
 
@@ -32,14 +36,25 @@ public class MainActivity extends Activity {
         webView = new WebView(this);
         setContentView(webView);
 
-        final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
-                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
-                .build();
-
-        webView.setWebViewClient(new WebViewClientCompat() {
+        webView.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assetLoader.shouldInterceptRequest(request.getUrl());
+                Uri url = request.getUrl();
+                String path = url.getPath();
+                if (!APP_HOST.equals(url.getHost()) || path == null || !path.startsWith("/assets/")) {
+                    return null;
+                }
+                String assetPath = path.substring("/assets/".length());
+                if (assetPath.contains("..")) {
+                    return null;
+                }
+                try {
+                    InputStream stream = getAssets().open(assetPath);
+                    String mime = mimeTypeFor(assetPath);
+                    return new WebResourceResponse(mime, "utf-8", stream);
+                } catch (IOException e) {
+                    return null;
+                }
             }
         });
 
@@ -52,6 +67,24 @@ public class MainActivity extends Activity {
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         webView.loadUrl(APP_URL);
+    }
+
+    private static String mimeTypeFor(String assetPath) {
+        String ext = MimeTypeMap.getFileExtensionFromUrl(assetPath);
+        String mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
+        if (mime != null) {
+            return mime;
+        }
+        if ("css".equals(ext)) {
+            return "text/css";
+        }
+        if ("js".equals(ext)) {
+            return "application/javascript";
+        }
+        if ("html".equals(ext)) {
+            return "text/html";
+        }
+        return "application/octet-stream";
     }
 
     @Override

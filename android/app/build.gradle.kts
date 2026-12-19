@@ -30,6 +30,5 @@ android {
     }
 }
 
-dependencies {
-    implementation("androidx.webkit:webkit:1.11.0")
-}
+// No third-party dependencies on purpose: the app is a self-contained WebView wrapper.
+

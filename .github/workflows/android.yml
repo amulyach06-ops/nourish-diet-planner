@@ -34,9 +34,17 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
+        shell: bash
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          for attempt in 1 2 3; do
+            echo "Build attempt $attempt..."
+            ./gradlew assembleDebug --no-daemon --stacktrace && exit 0
+            echo "Attempt $attempt failed, retrying in 30s..."
+            sleep 30
+          done
+          echo "Build failed after 3 attempts."
+          exit 1
 
       - name: Show APK details
         working-directory: android

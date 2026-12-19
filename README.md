@@ -53,7 +53,7 @@ This is a **wellness planning tool, not medical advice**. Thyroid disease, pre-d
 
 ## Android app
 
-The `android/` folder is a native Android wrapper that bundles the same HTML, CSS and JavaScript inside a `WebView`. Assets are served through `WebViewAssetLoader` on a secure `https://appassets.androidplatform.net` origin so `localStorage` (checkmarks, weight entries, settings) persists between launches.
+The `android/` folder is a native Android wrapper that bundles the same HTML, CSS and JavaScript inside a `WebView`. A tiny request interceptor serves the bundled assets on a secure `https://appassets.androidplatform.net` origin, so `localStorage` (checkmarks, weight entries, settings) persists between launches. It has no third-party runtime dependencies.
 
 It is built entirely by GitHub Actions — no local Android SDK is required:
 
