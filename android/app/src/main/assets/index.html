@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A thyroid-friendly, pre-diabetes-aware workday diet, recipe and workout planner for healthy, steady weight loss." />
+  <title>Nourish — Workday Diet &amp; Weight Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🌿</div>
+      <div class="brand-text">
+        <h1>Nourish</h1>
+        <p>Workday diet &amp; weight planner</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="date-chip" id="todayDate"></span>
+      <button class="icon-btn" id="settingsBtn" title="Your details &amp; calorie target" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ===================== NAV TABS ===================== -->
+  <nav class="tabs" role="tablist" aria-label="App sections">
+    <button class="tab active" role="tab" data-tab="dashboard" aria-selected="true">📊 Dashboard</button>
+    <button class="tab" role="tab" data-tab="routine" aria-selected="false">🗓️ Workday Routine</button>
+    <button class="tab" role="tab" data-tab="recipes" aria-selected="false">📖 Recipes</button>
+    <button class="tab" role="tab" data-tab="foods" aria-selected="false">🥗 Food Guide</button>
+    <button class="tab" role="tab" data-tab="workouts" aria-selected="false">🏋️ Workouts</button>
+    <button class="tab" role="tab" data-tab="health" aria-selected="false">💚 Health Guide</button>
+    <button class="tab" role="tab" data-tab="progress" aria-selected="false">📈 Progress</button>
+  </nav>
+
+  <main class="container">
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="dashboard" class="tab-panel active" role="tabpanel">
+      <div class="page-head">
+        <div>
+          <h2>Your journey</h2>
+          <p class="subtitle">Built around a 9 AM – 7 PM workday. 86 kg &rarr; 60 kg, steady and sustainable.</p>
+        </div>
+      </div>
+
+      <div class="notice" role="note">
+        <span class="notice-icon">ℹ️</span>
+        <p><strong>Important:</strong> This is general wellness guidance, not medical advice. Thyroid, pre-diabetes and vitamin deficiencies all need medical supervision. Please confirm this plan — especially calorie targets, supplements and medication timing — with your doctor before you start.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Starting weight</span>
+          <span class="stat-value" id="statStart">86 <small>kg</small></span>
+          <span class="stat-foot">Your starting point 💪</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Current weight</span>
+          <span class="stat-value" id="statCurrent">86 <small>kg</small></span>
+          <span class="stat-foot" id="statCurrentFoot">Log a new weight in Progress</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Goal weight</span>
+          <span class="stat-value" id="statGoal">60 <small>kg</small></span>
+          <span class="stat-foot">Your target 🎯</span>
+        </div>
+        <div class="stat-card accent-card">
+          <span class="stat-label">Left to lose</span>
+          <span class="stat-value" id="statLeft">26 <small>kg</small></span>
+          <span class="stat-foot">~0.5–1 kg per week is healthy</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h3>Overall progress</h3>
+            <span class="pill" id="progressPercent">0%</span>
+          </div>
+          <div class="big-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bigProgressWrap">
+            <div class="big-progress-fill" id="bigProgressFill"></div>
+          </div>
+          <div class="progress-ends"><span>86 kg</span><span>60 kg</span></div>
+          <p class="muted small" id="progressMessage">Log your weight to see how far you've come.</p>
+
+          <div class="divider"></div>
+
+          <h4>Today's routine</h4>
+          <div class="today-progress">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" class="ring-track"></circle>
+                <circle cx="60" cy="60" r="52" class="ring-fill" id="ringFill"></circle>
+              </svg>
+              <div class="ring-label"><strong id="ringCount">0/15</strong><span>done</span></div>
+            </div>
+            <div class="today-list" id="todayList"></div>
+          </div>
+          <button class="btn btn-ghost full" id="goRoutineBtn">Open today's workday routine &rarr;</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Daily calorie guide</h3>
+            <button class="btn btn-small" id="editCaloriesBtn">Edit my details</button>
+          </div>
+          <p class="muted small">Estimated from your details using the Mifflin–St Jeor formula. A gentle deficit protects your thyroid and keeps blood sugar steady — no crash diets.</p>
+          <div class="calorie-hero">
+            <span class="calorie-number" id="calorieTarget">1,670</span>
+            <span class="calorie-unit">kcal / day target</span>
+          </div>
+          <div class="calorie-rows">
+            <div><span>BMR (resting needs)</span><strong id="bmrValue">—</strong></div>
+            <div><span>Daily burn with activity</span><strong id="tdeeValue">—</strong></div>
+            <div><span>Gentle deficit</span><strong id="deficitValue">−500 kcal</strong></div>
+          </div>
+          <div class="macro-grid">
+            <div class="macro"><span class="dot protein"></span><div><strong id="proteinG">—</strong><span>Protein g</span></div></div>
+            <div class="macro"><span class="dot carb"></span><div><strong id="carbG">—</strong><span>Carbs g</span></div></div>
+            <div class="macro"><span class="dot fat"></span><div><strong id="fatG">—</strong><span>Fats g</span></div></div>
+          </div>
+          <p class="muted small">Spread across 3 meals + 2 snacks. Higher protein helps both weight loss and pre-diabetes. Ask your doctor to confirm this number.</p>
+        </div>
+      </div>
+
+      <div class="card tip-card">
+        <span class="tip-icon">💡</span>
+        <div>
+          <h4>Tip for today</h4>
+          <p id="dailyTip">Consistency beats intensity. Showing up every day is what changes your body — not one perfect day.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WORKDAY ROUTINE ===================== -->
+    <section id="routine" class="tab-panel" role="tabpanel">
+      <div class="page-head row">
+        <div>
+          <h2>Your 9-to-7 workday routine</h2>
+          <p class="subtitle">Timed around your job. Tick things off as you go — progress saves automatically each day.</p>
+        </div>
+        <button class="btn btn-ghost" id="resetDayBtn">↺ Reset today</button>
+      </div>
+
+      <div class="day-summary card">
+        <div class="day-summary-bar"><div id="dayBarFill"></div></div>
+        <span id="daySummaryText">0 of 15 activities completed</span>
+      </div>
+
+      <div class="work-note card">
+        <span>💼</span>
+        <p><strong>Desk survival kit:</strong> a 1 L water bottle, 1–2 Brazil nuts, roasted chickpeas, an apple, and green-tea bags. Keeping these at your desk is what stops the 4 PM vending-machine trip.</p>
+      </div>
+
+      <div id="routineGroups"></div>
+
+      <div class="card note-card">
+        <span class="note-icon">🦋</span>
+        <p><strong>With thyroid medicine?</strong> Take it on an empty stomach with water 30–60 minutes before breakfast, and keep calcium/iron supplements, dairy and coffee at least 4 hours away. Your doctor's instructions always come first.</p>
+      </div>
+    </section>
+
+    <!-- ===================== RECIPES ===================== -->
+    <section id="recipes" class="tab-panel" role="tabpanel">
+      <div class="page-head">
+        <h2>Recipes</h2>
+        <p class="subtitle">Simple, make-ahead friendly meals. Each one is low-GI, thyroid-aware and built for a 9-to-7 schedule.</p>
+      </div>
+      <div class="filter-chips" id="recipeFilters" role="group" aria-label="Filter recipes"></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+
+    <!-- ===================== FOOD GUIDE ===================== -->
+    <section id="foods" class="tab-panel" role="tabpanel">
+      <div class="page-head">
+        <h2>Food guide</h2>
+        <p class="subtitle">What to eat, when to eat it, and why it helps — with thyroid, blood-sugar and vitamin notes.</p>
+      </div>
+      <div class="filter-chips" id="foodFilters" role="group" aria-label="Filter foods"></div>
+      <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <!-- ===================== WORKOUTS ===================== -->
+    <section id="workouts" class="tab-panel" role="tabpanel">
+      <div class="page-head">
+        <h2>Weekly workout plan</h2>
+        <p class="subtitle">Your main session is at 7:20 PM, after work. Muscle + movement protects metabolism and improves insulin sensitivity.</p>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+      <div class="two-col mt">
+        <div class="card">
+          <div class="card-head"><h3>How a 7:20 PM session flows</h3></div>
+          <ol class="numbered">
+            <li><strong>Warm-up (8–10 min):</strong> brisk walk, arm circles, joint mobility — especially after a long sitting day.</li>
+            <li><strong>Strength (25–30 min):</strong> squats, lunges, wall/modified push-ups, rows, plank — 3 sets of 10–12.</li>
+            <li><strong>Cardio (20–25 min):</strong> brisk walk, jog, cycle or dance at a "can talk, can't sing" pace.</li>
+            <li><strong>Cool down (5 min):</strong> slow walk + gentle stretching, then dinner at 8:15 PM.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Short on time or energy?</h3></div>
+          <ul class="check-list">
+            <li>Too tired after work? Do a <strong>20-minute morning walk</strong> + a 10-minute bodyweight circuit at home instead.</li>
+            <li>Take a <strong>10-minute walk after lunch and after dinner</strong> — this is the biggest win for pre-diabetes.</li>
+            <li>Stand and stretch for 5 minutes at 5:30 PM to break up sitting.</li>
+            <li>Get clearance from your doctor before starting if you have heart, joint or thyroid symptoms.</li>
+            <li>With hypothyroidism, start low and progress slowly — fatigue is common.</li>
+            <li>Stop and rest if you feel dizzy, short of breath or have chest discomfort.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HEALTH GUIDE ===================== -->
+    <section id="health" class="tab-panel" role="tabpanel">
+      <div class="page-head">
+        <h2>Health guide</h2>
+        <p class="subtitle">Thyroid, pre-diabetes and vitamin deficiencies — the three pieces that make weight loss work together.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>💊 Medication timing (if prescribed)</h3></div>
+        <div class="steps" id="medSteps"></div>
+        <p class="muted small">General information about common thyroid medicine (levothyroxine). Your prescription and your doctor's advice take priority.</p>
+      </div>
+
+      <div class="two-col mt">
+        <div class="card do-card">
+          <div class="card-head"><h3>🦋 Thyroid: do more of</h3></div>
+          <ul class="check-list" id="thyroidDoList"></ul>
+        </div>
+        <div class="card dont-card">
+          <div class="card-head"><h3>🦋 Thyroid: limit / avoid</h3></div>
+          <ul class="check-list cross" id="thyroidDontList"></ul>
+        </div>
+      </div>
+
+      <div class="two-col mt">
+        <div class="card do-card">
+          <div class="card-head"><h3>🩸 Pre-diabetes: do more of</h3></div>
+          <ul class="check-list" id="diabetesDoList"></ul>
+        </div>
+        <div class="card dont-card">
+          <div class="card-head"><h3>🩸 Pre-diabetes: limit / avoid</h3></div>
+          <ul class="check-list cross" id="diabetesDontList"></ul>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <div class="card-head"><h3>🧴 Vitamins &amp; minerals to focus on</h3></div>
+        <p class="muted small">Food first. Take supplements only if your blood report shows a deficiency and your doctor recommends a dose.</p>
+        <div class="vitamin-grid" id="vitaminGrid"></div>
+      </div>
+
+      <div class="card mt">
+        <div class="card-head"><h3>🩺 Tests to discuss with your doctor</h3></div>
+        <ul class="check-list" id="testList"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== PROGRESS ===================== -->
+    <section id="progress" class="tab-panel" role="tabpanel">
+      <div class="page-head">
+        <h2>Progress</h2>
+        <p class="subtitle">Weigh yourself once a week, at the same time and conditions. Trends matter more than single days.</p>
+      </div>
+
+      <div class="card">
+        <form class="weight-form" id="weightForm">
+          <div class="field">
+            <label for="weightInput">New weight (kg)</label>
+            <input type="number" id="weightInput" step="0.1" min="30" max="300" placeholder="e.g. 85.4" required />
+          </div>
+          <div class="field">
+            <label for="dateInput">Date</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <button type="submit" class="btn">＋ Add entry</button>
+        </form>
+        <div class="chart-wrap"><canvas id="weightChart" height="320"></canvas></div>
+        <p class="muted small" id="chartEmpty" hidden>No entries yet — add your first weight above to see the trend line.</p>
+      </div>
+
+      <div class="two-col mt">
+        <div class="card">
+          <div class="card-head"><h3>Milestones</h3></div>
+          <div class="milestones" id="milestones"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent entries</h3>
+            <button class="btn btn-small btn-ghost" id="clearWeightsBtn">Clear all</button>
+          </div>
+          <div class="entry-list" id="entryList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Nourish</strong> is a wellness planning tool, not a medical device. Results vary. Always consult a qualified doctor or dietitian before major diet or weight changes, especially with thyroid disease, pre-diabetes or diagnosed deficiencies.</p>
+  </footer>
+
+  <!-- ===================== SETTINGS MODAL ===================== -->
+  <div class="modal-overlay hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Your details</h3>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
+      </div>
+      <p class="muted small">Used only in this browser to estimate your calorie target. Nothing is uploaded.</p>
+      <form id="settingsForm">
+        <div class="form-grid">
+          <div class="field"><label for="setWeight">Starting weight (kg)</label><input id="setWeight" type="number" step="0.1" min="30" max="300" required /></div>
+          <div class="field"><label for="setGoal">Goal weight (kg)</label><input id="setGoal" type="number" step="0.1" min="30" max="300" required /></div>
+          <div class="field"><label for="setHeight">Height (cm)</label><input id="setHeight" type="number" step="1" min="100" max="230" required /></div>
+          <div class="field"><label for="setAge">Age</label><input id="setAge" type="number" step="1" min="10" max="100" required /></div>
+          <div class="field">
+            <label for="setSex">Sex (for formula)</label>
+            <select id="setSex"><option value="female">Female</option><option value="male">Male</option></select>
+          </div>
+          <div class="field">
+            <label for="setActivity">Activity level</label>
+            <select id="setActivity">
+              <option value="1.2">Mostly sitting</option>
+              <option value="1.375">Lightly active</option>
+              <option value="1.55">Moderately active</option>
+              <option value="1.725">Very active</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelSettingsBtn">Cancel</button>
+          <button type="submit" class="btn">Save details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,12 +1,15 @@
 # Nourish — Workday Diet & Weight Planner
 
 [![Validate site](https://github.com/amulyach06-ops/nourish-diet-planner/actions/workflows/validate.yml/badge.svg)](https://github.com/amulyach06-ops/nourish-diet-planner/actions/workflows/validate.yml)
+[![Build Android APK](https://github.com/amulyach06-ops/nourish-diet-planner/actions/workflows/android.yml/badge.svg)](https://github.com/amulyach06-ops/nourish-diet-planner/actions/workflows/android.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub Pages](https://img.shields.io/badge/site-live-blue.svg)](https://amulyach06-ops.github.io/nourish-diet-planner/)
 
 A dependency-free web app built around a **9 AM – 7 PM working day**, designed for steady weight loss while managing **thyroid issues, pre-diabetes and vitamin deficiencies**.
 
 **🚀 Live site: [amulyach06-ops.github.io/nourish-diet-planner](https://amulyach06-ops.github.io/nourish-diet-planner/)**
+
+**📱 Android app:** built automatically by GitHub Actions. Download the latest `app-debug.apk` from [Releases](https://github.com/amulyach06-ops/nourish-diet-planner/releases) and install it on your phone (allow "install unknown apps" when prompted).
 
 ## How to open it
 
@@ -48,8 +51,22 @@ This is a **wellness planning tool, not medical advice**. Thyroid disease, pre-d
 - Aim for **0.5–1 kg per week** — 26 kg is roughly **6–12 months**.
 - Stop and seek medical advice if you feel dizzy, unusually fatigued, or have chest discomfort.
 
+## Android app
+
+The `android/` folder is a native Android wrapper that bundles the same HTML, CSS and JavaScript inside a `WebView`. Assets are served through `WebViewAssetLoader` on a secure `https://appassets.androidplatform.net` origin so `localStorage` (checkmarks, weight entries, settings) persists between launches.
+
+It is built entirely by GitHub Actions — no local Android SDK is required:
+
+- Workflow: `.github/workflows/android.yml`
+- Trigger: any push that changes `android/` or the workflow, plus manual **Run workflow**
+- Output: `app-debug.apk` attached to a GitHub Release (`android-v1.0.<run-number>`) and uploaded as a workflow artifact
+
+To build locally instead, open the `android/` folder in Android Studio and run `./gradlew assembleDebug`.
+
 ## Files
 
 - `index.html` — page structure
 - `styles.css` — responsive styling
 - `app.js` — all content data and interactivity
+- `android/` — native Android wrapper and Gradle project
+- `.github/workflows/` — website validation and Android APK build pipelines

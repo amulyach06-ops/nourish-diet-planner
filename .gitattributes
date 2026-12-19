@@ -1,0 +1,12 @@
+* text=auto
+
+# Gradle wrapper shell script must keep LF endings for Linux CI
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+*.sh text eol=lf
+
+# Binary files
+*.jar binary
+*.apk binary
+*.png binary
+*.jpg binary
